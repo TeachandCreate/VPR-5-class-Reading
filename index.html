@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВПР 5 класс Чтение — Интерактивный тренажёр</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #4a90d9;
+            --secondary: #5cb85c;
+            --danger: #d9534f;
+            --warning: #f0ad4e;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --border: #ddd;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="modern"] {
+            --primary: #4a90d9;
+            --secondary: #5cb85c;
+            --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        [data-theme="nature"] {
+            --primary: #27ae60;
+            --secondary: #2ecc71;
+            --bg: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        [data-theme="warm"] {
+            --primary: #e67e22;
+            --secondary: #f39c12;
+            --bg: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        [data-theme="minimal"] {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --bg: #ffffff;
+            --card: #f9f9f9;
+            --text: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            background: var(--card);
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .theme-selector {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .theme-btn:hover, .theme-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .stats-panel {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 12px 8px;
+            background: var(--bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.8em;
+        }
+
+        .variant-selector {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .variant-selector h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .variant-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+        }
+
+        .variant-btn {
+            padding: 10px 5px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .variant-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .variant-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .variant-btn.completed {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .variant-btn.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 0;
+            right: 3px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .text-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 1.05em;
+            border-left: 5px solid var(--primary);
+        }
+
+        .text-card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        .text-card p {
+            text-align: justify;
+            margin-bottom: 0;
+        }
+
+        .question-block {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .answer-option {
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            background: rgba(74, 144, 217, 0.05);
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary);
+            background: rgba(74, 144, 217, 0.1);
+        }
+
+        .answer-option.correct {
+            border-color: var(--secondary);
+            background: rgba(92, 184, 92, 0.15);
+        }
+
+        .answer-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(217, 83, 79, 0.15);
+        }
+
+        .answer-letter {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.9em;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .result-content {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .result-icon { font-size: 4em; margin-bottom: 15px; }
+        .result-title { font-size: 1.6em; color: var(--primary); margin-bottom: 12px; }
+        .result-score { font-size: 2.5em; font-weight: bold; color: var(--secondary); margin: 15px 0; }
+        .result-message { color: #666; margin-bottom: 20px; }
+
+        .hidden { display: none; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6em; }
+            .stats-panel { grid-template-columns: repeat(2, 1fr); }
+            .variant-grid { grid-template-columns: repeat(6, 1fr); }
+            .controls { flex-direction: column; }
+            .btn { width: 100%; }
+            .text-card { padding: 20px 15px; font-size: 1em; }
+        }
+
+        @media (max-width: 480px) {
+            .variant-grid { grid-template-columns: repeat(5, 1fr); }
+            .theme-selector { gap: 5px; }
+            .theme-btn { padding: 6px 12px; font-size: 0.85em; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .correct-answer { animation: pulse 0.4s ease; }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .instructions {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            border-left: 4px solid var(--warning);
+        }
+        .instructions strong { color: var(--primary); }
+    </style>
+</head>
+<body data-theme="modern">
+    <div class="container">
+        <header>
+            <h1>📚 ВПР 5 класс Чтение</h1>
+            <p class="subtitle">Интерактивный тренажёр • Уровень A1 • 30 вариантов</p>
+            <div class="theme-selector">
+                <button class="theme-btn active" onclick="changeTheme('modern')">🎨 Modern</button>
+                <button class="theme-btn" onclick="changeTheme('nature')">🌿 Nature</button>
+                <button class="theme-btn" onclick="changeTheme('warm')">🌞 Warm</button>
+                <button class="theme-btn" onclick="changeTheme('minimal')">⚫ Minimal</button>
+            </div>
+        </header>
+
+        <div class="instructions">
+            <strong>Инструкция:</strong> Прочитайте текст и выберите правильный ответ на каждый вопрос. 
+            Нажмите «Проверить», чтобы увидеть результат. Зелёный = верно, красный = неверно.
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <div class="stat-value" id="totalVariants">30</div>
+                <div class="stat-label">Всего</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="completedVariants">0</div>
+                <div class="stat-label">Выполнено</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalScore">0%</div>
+                <div class="stat-label">Средний балл</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Серия ✓</div>
+            </div>
+        </div>
+
+        <div class="variant-selector">
+            <h3>Выберите вариант:</h3>
+            <div class="variant-grid" id="variantGrid"></div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div id="contentArea"></div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" onclick="checkAnswers()" id="checkBtn">✓ Проверить</button>
+            <button class="btn btn-primary" onclick="nextVariant()" id="nextBtn" disabled>Далее →</button>
+            <button class="btn btn-primary" onclick="resetVariant()">↻ Сбросить</button>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 class="result-title" id="resultTitle">Отлично!</h2>
+            <div class="result-score" id="resultScore">5/5</div>
+            <p class="result-message" id="resultMessage">Все ответы верны!</p>
+            <button class="btn btn-primary" onclick="closeModal()">Продолжить</button>
+        </div>
+    </div>
+
+    <script>
+        const variants = [
+            {
+                id: 1,
+                title: "My Family",
+                text: "My name is Anna, and I am ten years old. I live in a small, cosy house with my big and happy family. My mother's name is Mary, and she is a kind teacher at my school. My father's name is John, and he works as a doctor in a nearby hospital. I have one brother named Tom, who is eight years old and loves to play football. I also have a little sister called Lisa; she is five and always smiles. We also have a pet cat named Kitty. She is white, soft, and very gentle. Every evening, we all sit together in the living room. We talk about our day, laugh, and share stories. Kitty jumps on the sofa and purrs softly. On weekends, we go to the park or visit our grandparents. My mother bakes delicious cookies, and my father tells funny jokes. I love spending time with my family. They help me, support me, and make me feel safe. I am very lucky to have them. I love my family very much.",
+                questions: [
+                    { letter: "A", text: "The narrator's name is ...", answers: ["Mary", "Anna", "Lisa"], correct: 1 },
+                    { letter: "B", text: "The mother is ...", answers: ["a doctor", "a teacher", "a student"], correct: 1 },
+                    { letter: "C", text: "The brother's name is ...", answers: ["Tom", "John", "Mike"], correct: 0 },
+                    { letter: "D", text: "The sister is ...", answers: ["five years old", "eight years old", "ten years old"], correct: 0 },
+                    { letter: "E", text: "They have ...", answers: ["a dog", "a cat", "a bird"], correct: 1 }
+                ]
+            },
+            {
+                id: 2,
+                title: "A Sunny Day at the Park",
+                text: "Today is a beautiful Sunday morning, and the sun shines brightly in the blue sky. I decide to go to the park because the weather is warm and pleasant. The park is big and full of green grass, tall trees, and colourful flowers. Children run and play with balls, while their parents sit on benches and chat. I see a group of ducks swimming quietly in the small pond. Their feathers are brown and white, and they quack softly. I walk along the path and feel the soft grass under my feet. A gentle breeze moves the leaves and makes a nice sound. I sit on a wooden bench under a big oak tree and open my book. The story is interesting, and I read for a while. Then I hear birds singing in the branches above me. I look up and see a small robin with a red breast. I smile and feel calm and happy. After some time, I close my book and take a slow walk home. The park is a wonderful place, and I love visiting it on sunny days.",
+                questions: [
+                    { letter: "A", text: "Today is ...", answers: ["Saturday", "Sunday", "Monday"], correct: 1 },
+                    { letter: "B", text: "The weather is ...", answers: ["rainy", "cloudy", "sunny and warm"], correct: 2 },
+                    { letter: "C", text: "The ducks are ...", answers: ["flying in the sky", "swimming in the pond", "sleeping on the grass"], correct: 1 },
+                    { letter: "D", text: "I sit on ...", answers: ["the grass", "a wooden bench", "a big rock"], correct: 1 },
+                    { letter: "E", text: "I see a robin with ...", answers: ["a blue tail", "a red breast", "yellow wings"], correct: 1 }
+                ]
+            },
+            {
+                id: 3,
+                title: "Max, My Faithful Friend",
+                text: "I have a wonderful pet, and his name is Max. Max is a friendly dog with brown and white fur, and he is three years old. He is big and strong, with a long tail that wags when he is happy. Every morning, Max greets me at the door with a happy bark and a wet nose. I take him for a walk in the park, where he runs freely on the green grass. He loves to chase a red ball, and he always brings it back to me. Max is very smart and understands many words like 'sit', 'stay', and 'good boy'. At home, he sleeps in his cosy dog bed in the kitchen. He eats special dog food and drinks fresh water every day. When I feel sad, Max comes close and puts his head on my knee. He makes me feel better with his warm eyes and gentle presence. My family loves Max, and he is a true member of our home. I am grateful to have such a loyal and loving friend. Max is not just a pet — he is part of my heart.",
+                questions: [
+                    { letter: "A", text: "The pet is ...", answers: ["a cat", "a dog", "a rabbit"], correct: 1 },
+                    { letter: "B", text: "Max is ...", answers: ["two years old", "three years old", "four years old"], correct: 1 },
+                    { letter: "C", text: "Max is ...", answers: ["black and white", "brown and white", "grey and white"], correct: 1 },
+                    { letter: "D", text: "Max sleeps in ...", answers: ["my bed", "a dog bed", "a box"], correct: 1 },
+                    { letter: "E", text: "When I feel sad, Max ...", answers: ["barks loudly", "comes close and comforts me", "runs away"], correct: 1 }
+                ]
+            },
+            {
+                id: 4,
+                title: "My Cosy Room",
+                text: "My room is my favourite place in the house. It is small but very cosy and comfortable. The walls are painted a soft blue colour, like the summer sky. A big window lets in bright sunlight during the day, and at night I can see the stars. In the corner stands my comfortable bed with a fluffy pillow and a warm blanket. Next to the bed is a small brown desk where I do my homework and draw pictures. A green chair sits neatly under the desk, and a bright lamp helps me see in the evening. On the desk, I keep my computer, my notebooks, and a small plant that I water every week. A tall bookshelf is filled with my favourite books, toys, and little treasures I have collected. A soft red rug covers the floor and makes the room feel warm and inviting. I love spending time in my room — reading, dreaming, or just relaxing. It is my own special space where I can be myself. Every evening, I tidy up my room and feel proud of my little world. My room is simple, but it is perfect for me.",
+                questions: [
+                    { letter: "A", text: "The walls are ...", answers: ["white", "blue", "green"], correct: 1 },
+                    { letter: "B", text: "The desk is ...", answers: ["brown", "black", "white"], correct: 0 },
+                    { letter: "C", text: "On the desk there is ...", answers: ["a lamp and a plant", "a phone and a clock", "a vase and candles"], correct: 0 },
+                    { letter: "D", text: "The rug is ...", answers: ["blue", "green", "red"], correct: 2 },
+                    { letter: "E", text: "The narrator feels ... in the room", answers: ["bored", "comfortable and happy", "lonely"], correct: 1 }
+                ]
+            },
+            {
+                id: 5,
+                title: "A Visit to the Zoo",
+                text: "Last Saturday, my class went on an exciting trip to the zoo. The zoo was big and full of amazing animals from all over the world. First, we saw the lions resting under a shady tree; they looked strong and majestic. Then we visited the monkeys, who were jumping, playing, and making funny faces. The children laughed and took photos of the playful animals. Next, we walked to the elephant enclosure, where two big grey elephants were eating grass with their long trunks. My favourite animals were the giraffes because they were so tall and elegant. They stretched their long necks to reach the leaves on the trees. We also saw zebras with their black-and-white stripes walking slowly in a group. The zoo keeper told us interesting facts about each animal, and we listened carefully. After the tour, we had a picnic on the grass and shared our snacks. I bought a small toy giraffe from the gift shop as a souvenir. It was a wonderful day full of fun and learning. I cannot wait to visit the zoo again with my family.",
+                questions: [
+                    { letter: "A", text: "The trip was on ...", answers: ["Friday", "Saturday", "Sunday"], correct: 1 },
+                    { letter: "B", text: "The lions were ...", answers: ["running", "resting under a tree", "sleeping in a cave"], correct: 1 },
+                    { letter: "C", text: "The monkeys were ...", answers: ["sleeping", "jumping and playing", "eating bananas"], correct: 1 },
+                    { letter: "D", text: "The narrator's favourite animals were ...", answers: ["the lions", "the elephants", "the giraffes"], correct: 2 },
+                    { letter: "E", text: "After the tour, the class ...", answers: ["went home immediately", "had a picnic on the grass", "watched a show"], correct: 1 }
+                ]
+            },
+            {
+                id: 6,
+                title: "Learning English",
+                text: "My name is Lena, and I am learning English. It is a beautiful and useful language, and I want to speak it well. Every day, I study English at school and also practice at home. I learn ten new words every morning and write them in my special notebook. I listen to English songs and try to sing along to improve my pronunciation. Sometimes I watch simple English cartoons with subtitles to understand better. My teacher, Mr. Brown, is very patient and explains everything clearly. He gives us fun activities like games, role-plays, and short stories. My classmates and I practice speaking together and help each other. I am not afraid of making mistakes because I know they help me learn. Sometimes I talk to myself in English when I am alone. I dream of visiting England one day and speaking with native speakers. Learning English is challenging, but it is also exciting and rewarding. I feel proud when I understand a new sentence or have a short conversation. English opens doors to new friends, books, and opportunities. I will keep learning because I believe in myself.",
+                questions: [
+                    { letter: "A", text: "Lena learns ...", answers: ["French", "Spanish", "English"], correct: 2 },
+                    { letter: "B", text: "Every day she learns ...", answers: ["five new words", "ten new words", "twenty new words"], correct: 1 },
+                    { letter: "C", text: "She watches ...", answers: ["English cartoons", "Russian films", "documentaries"], correct: 0 },
+                    { letter: "D", text: "Her teacher is ...", answers: ["strict", "patient", "funny"], correct: 1 },
+                    { letter: "E", text: "Lena dreams of visiting ...", answers: ["America", "Australia", "England"], correct: 2 }
+                ]
+            },
+            {
+                id: 7,
+                title: "My Best Friends",
+                text: "I am lucky to have two wonderful best friends: Ben and Sara. We met at school three years ago, and since then we have shared many happy moments. Ben is a cheerful boy with short brown hair and bright blue eyes. He loves football and always invites me to play with him after school. Sara is a kind girl with long black hair and warm brown eyes. She enjoys drawing and often gives me beautiful pictures she has made. We do many things together: we walk in the park, ride our bikes, and eat ice cream on hot days. Sometimes we study together and help each other with homework. Ben and Sara are always ready to listen when I have a problem. They give me good advice and make me smile when I feel sad. We laugh a lot, tell jokes, and share our dreams for the future. On weekends, we sometimes visit each other's houses and play board games. Our friendship is like a strong tree that grows bigger every year. I know that no matter what happens, Ben and Sara will always be there for me. I am grateful for their kindness, loyalty, and joy. True friends are a precious gift, and I cherish mine every day.",
+                questions: [
+                    { letter: "A", text: "The narrator has ...", answers: ["one friend", "two friends", "three friends"], correct: 1 },
+                    { letter: "B", text: "Ben has ...", answers: ["long hair", "short brown hair", "curly blonde hair"], correct: 1 },
+                    { letter: "C", text: "Sara enjoys ...", answers: ["football", "drawing", "singing"], correct: 1 },
+                    { letter: "D", text: "They sometimes ...", answers: ["go shopping", "play board games", "watch films"], correct: 1 },
+                    { letter: "E", text: "The narrator feels ... about the friendship", answers: ["indifferent", "grateful and happy", "worried"], correct: 1 }
+                ]
+            },
+            {
+                id: 8,
+                title: "A Delicious Breakfast",
+                text: "Every morning, I wake up feeling hungry and ready for a tasty breakfast. I go to the kitchen, where the smell of fresh bread fills the air. My mother is already there, preparing a warm and healthy meal for our family. On the table, there is a basket with soft bread, a plate of yellow cheese, and a jar of sweet strawberry jam. A glass of cold milk waits for me, and sometimes my mother adds a cup of fresh orange juice. I sit at the wooden table and spread butter on a slice of bread. Then I add a spoonful of jam and take a big, happy bite. The cheese is salty and delicious, and it goes perfectly with the bread. My brother joins me, and we chat about our plans for the day. The morning sunlight comes through the window and makes the kitchen feel bright and cheerful. After breakfast, I brush my teeth and get ready for school. A good breakfast gives me energy and helps me focus in class. I am thankful for my mother's care and the simple joy of a shared meal. Breakfast is not just food — it is a loving start to a new day.",
+                questions: [
+                    { letter: "A", text: "I wake up feeling ...", answers: ["tired", "hungry", "sad"], correct: 1 },
+                    { letter: "B", text: "My mother prepares ...", answers: ["lunch", "breakfast", "dinner"], correct: 1 },
+                    { letter: "C", text: "I drink ...", answers: ["tea", "milk", "coffee"], correct: 1 },
+                    { letter: "D", text: "My brother ...", answers: ["sleeps late", "joins me for breakfast", "eats alone"], correct: 1 },
+                    { letter: "E", text: "Breakfast gives me ...", answers: ["sleepiness", "energy and focus", "boredom"], correct: 1 }
+                ]
+            },
+            {
+                id: 9,
+                title: "Our Lovely House",
+                text: "I live in a charming little house with my family, and I love every corner of it. The house has two floors and a small garden full of flowers and a tall apple tree. Downstairs, there is a bright kitchen where my mother cooks delicious meals, a cosy living room with a soft sofa, and a clean bathroom with a shiny mirror. Upstairs, there are two bedrooms: one for my parents and one for me. My room is painted light yellow, and it has a comfortable bed, a wooden desk, and a bookshelf filled with stories and toys. In the garden, I like to sit on a bench under the apple tree and read or dream. In spring, the tree blooms with white flowers, and in autumn, it gives us sweet red apples. Our house is not big, but it is warm, safe, and full of love. Every evening, we gather in the living room, talk, laugh, and share our day. The house protects us from rain and wind, and it is our happy haven. I feel proud and grateful to call this place my home. Home is where the heart is, and my heart is here.",
+                questions: [
+                    { letter: "A", text: "The house has ...", answers: ["one floor", "two floors", "three floors"], correct: 1 },
+                    { letter: "B", text: "Downstairs there is ...", answers: ["a bedroom", "a kitchen", "a garden"], correct: 1 },
+                    { letter: "C", text: "The narrator's room is painted ...", answers: ["blue", "yellow", "green"], correct: 1 },
+                    { letter: "D", text: "In the garden there is ...", answers: ["a pool", "an apple tree", "a swing"], correct: 1 },
+                    { letter: "E", text: "The house feels ...", answers: ["cold and empty", "warm and full of love", "noisy and chaotic"], correct: 1 }
+                ]
+            },
+            {
+                id: 10,
+                title: "The Magic of Rain",
+                text: "I love rainy days because they bring a special kind of magic to the world. When the first drops fall, I stand by the window and watch the sky turn grey and soft. The rain taps gently on the roof and the leaves, creating a calming melody. I put on my yellow raincoat and red boots and go outside for a short walk. The air smells fresh and clean, like earth and flowers waking up. Puddles form on the path, and I enjoy jumping in them with a happy splash. Raindrops dance on my umbrella and slide down like tiny silver rivers. In the park, the grass looks greener, and the flowers drink the water with gratitude. Birds hide under the trees, waiting for the rain to stop. When I return home, I take off my wet clothes and drink a cup of warm tea. I sit by the window again and watch the rain wash the world clean. Rainy days are perfect for reading, drawing, or just dreaming. They remind me that nature is powerful and beautiful. I feel peaceful and refreshed after the rain. Every drop is a gift, and I welcome the rain with joy.",
+                questions: [
+                    { letter: "A", text: "The narrator loves ...", answers: ["sunny days", "rainy days", "snowy days"], correct: 1 },
+                    { letter: "B", text: "The raincoat is ...", answers: ["red", "blue", "yellow"], correct: 2 },
+                    { letter: "C", text: "The boots are ...", answers: ["yellow", "red", "black"], correct: 1 },
+                    { letter: "D", text: "After the walk, the narrator drinks ...", answers: ["cold water", "warm tea", "hot chocolate"], correct: 1 },
+                    { letter: "E", text: "Rainy days are perfect for ...", answers: ["playing football", "reading and dreaming", "swimming"], correct: 1 }
+                ]
+            },
+            {
+                id: 11,
+                title: "My Birthday Party",
+                text: "Today is a very special day because it is my birthday. I am nine years old now, and I feel excited and happy. In the morning, my parents hug me and sing a cheerful birthday song. My room is decorated with colourful balloons and a big 'Happy Birthday' banner. Soon, my friends arrive at the door, carrying bright presents wrapped in shiny paper. We play fun games like musical chairs and hide-and-seek, and everyone laughs and claps. My mother brings out a delicious chocolate cake with nine glowing candles on top. We all sing together, and I make a secret wish before blowing out the candles. The cake tastes sweet and wonderful, and we eat every piece with joy. My friends give me lovely gifts: a new storybook, a soft teddy bear, and a red ball. I thank them with big smiles and warm hugs. After the party, we sit together and look at photos we took during the day. I feel so lucky to have such kind friends and a loving family. Birthdays come only once a year, but the happy memories last forever. I go to bed with a full heart and a sleepy smile. Today was truly magical.",
+                questions: [
+                    { letter: "A", text: "The narrator is ... years old", answers: ["eight", "nine", "ten"], correct: 1 },
+                    { letter: "B", text: "The cake is ...", answers: ["vanilla", "chocolate", "strawberry"], correct: 1 },
+                    { letter: "C", text: "The cake has ... candles", answers: ["eight", "nine", "ten"], correct: 1 },
+                    { letter: "D", text: "One of the gifts is ...", answers: ["a toy car", "a teddy bear", "a puzzle"], correct: 1 },
+                    { letter: "E", text: "After the party, they ...", answers: ["watch a film", "look at photos", "go for a walk"], correct: 1 }
+                ]
+            },
+            {
+                id: 12,
+                title: "A Trip to the Supermarket",
+                text: "This afternoon, I go to the supermarket with my mother. The shop is big, bright, and full of interesting things. We take a red shopping cart and walk slowly down the aisles. First, we visit the fruit section, where apples, bananas, and oranges look fresh and colourful. My mother picks six red apples and a bunch of yellow bananas. Next, we go to the dairy counter and choose a bottle of cold milk and a small pack of cheese. Then we stop at the bakery, where the smell of warm bread makes me smile. We buy a loaf of soft white bread and put it gently in the cart. My mother also buys eggs, carrots, and a jar of honey. I help her find things on the list and carry light items. At the checkout, the cashier scans our products and tells us the total. My mother pays with her card, and we pack everything into reusable bags. On the way home, I carry a small bag and feel proud and helpful. When we arrive, we put the food in the fridge and cupboards. Shopping with my mother is not just a chore — it is a pleasant time together. I learn new words and enjoy our little adventure.",
+                questions: [
+                    { letter: "A", text: "I go shopping with ...", answers: ["my father", "my mother", "my friend"], correct: 1 },
+                    { letter: "B", text: "The shopping cart is ...", answers: ["blue", "green", "red"], correct: 2 },
+                    { letter: "C", text: "We buy ... apples", answers: ["four", "five", "six"], correct: 2 },
+                    { letter: "D", text: "At the bakery, we buy ...", answers: ["cookies", "bread", "cake"], correct: 1 },
+                    { letter: "E", text: "My mother pays with ...", answers: ["cash", "a card", "a phone"], correct: 1 }
+                ]
+            },
+            {
+                id: 13,
+                title: "The Four Seasons",
+                text: "I love watching the year change through the four beautiful seasons. Spring arrives first, with soft rain and warm sunshine that wake up the earth. Flowers push through the soil, and trees grow fresh green leaves. Birds return from far away and sing happy songs in the morning. Summer comes next, bringing long, bright days and golden sunlight. I love swimming in the cool lake and eating sweet ice cream on hot afternoons. The grass is lush, and butterflies dance among the flowers. Then autumn arrives with crisp air and colourful leaves in red, orange, and yellow. I enjoy walking in the park and collecting pretty leaves in my pocket. Sometimes it rains, but I don't mind — I wear my raincoat and jump in puddles. Winter is the last season, with short days and cold, white snow. I put on my warm coat, hat, and gloves and go outside to play. I build snowmen, have snowball fights, and drink hot chocolate by the fire. Each season is different, but each one is special in its own way. I learn to appreciate the beauty of change and the rhythm of nature. The year is like a story with four wonderful chapters, and I am glad to live through them all.",
+                questions: [
+                    { letter: "A", text: "In spring, ...", answers: ["it snows", "flowers bloom", "leaves fall"], correct: 1 },
+                    { letter: "B", text: "In summer, I love ...", answers: ["skiing", "swimming", "collecting leaves"], correct: 1 },
+                    { letter: "C", text: "In autumn, leaves are ...", answers: ["green", "red, orange, and yellow", "white"], correct: 1 },
+                    { letter: "D", text: "In winter, I drink ...", answers: ["cold juice", "hot chocolate", "warm milk"], correct: 1 },
+                    { letter: "E", text: "The narrator thinks the year is like ...", answers: ["a song", "a story with four chapters", "a painting"], correct: 1 }
+                ]
+            },
+            {
+                id: 14,
+                title: "My School Day",
+                text: "Every weekday, I wake up early and get ready for school. I wash my face, brush my teeth, and put on my clean uniform. Then I eat a quick breakfast — usually toast with jam and a glass of milk. I pack my school bag with books, notebooks, pencils, and my lunch box. At eight o'clock, I leave home and walk to school with my best friend, Emma. Our school is a friendly building with bright classrooms and a big playground. My favourite subject is English because I enjoy learning new words and speaking with my teacher. We also have maths, art, and physical education, and I try my best in every lesson. At break time, Emma and I play on the swings or chat under a tree. Lunch is at twelve o'clock, and I eat my sandwich and an apple with my classmates. After school, I sometimes stay for a club or go straight home. In the evening, I do my homework, have dinner with my family, and relax. I go to bed at nine o'clock, feeling tired but happy. School is hard work sometimes, but it is also fun and important. I am learning every day, and that makes me proud.",
+                questions: [
+                    { letter: "A", text: "I eat ... for breakfast", answers: ["cereal", "toast with jam", "eggs"], correct: 1 },
+                    { letter: "B", text: "I walk to school with ...", answers: ["my brother", "my friend Emma", "my neighbour"], correct: 1 },
+                    { letter: "C", text: "My favourite subject is ...", answers: ["maths", "English", "art"], correct: 1 },
+                    { letter: "D", text: "At break time, I ...", answers: ["read a book", "play on the swings", "help the teacher"], correct: 1 },
+                    { letter: "E", text: "I go to bed at ...", answers: ["eight o'clock", "nine o'clock", "ten o'clock"], correct: 1 }
+                ]
+            },
+            {
+                id: 15,
+                title: "A Walk in the Forest",
+                text: "One sunny Saturday, my family and I go for a walk in the forest. The air is fresh and smells of pine trees and wild flowers. We walk along a narrow path covered with soft brown leaves. Birds chirp in the branches above, and sometimes we see a squirrel jumping from tree to tree. My little sister points at a bright red mushroom, but my father says, 'Don't touch — it might be poisonous.' We stop by a small, clear stream where the water giggles over smooth stones. I wash my hands in the cool water and feel refreshed. My mother spreads a blanket on the grass, and we have a simple picnic: sandwiches, fruit, and juice. After eating, we play a gentle game of catch with a soft ball. Then we continue our walk and discover a beautiful clearing full of bluebells. The flowers look like tiny stars on the forest floor, and I take a photo to remember them. As the sun begins to set, we head home, feeling calm and happy. Walking in nature is a wonderful way to spend time together. I fall asleep that night dreaming of trees, birds, and bluebells.",
+                questions: [
+                    { letter: "A", text: "They go to the forest on ...", answers: ["Friday", "Saturday", "Sunday"], correct: 1 },
+                    { letter: "B", text: "The path is covered with ...", answers: ["grass", "brown leaves", "snow"], correct: 1 },
+                    { letter: "C", text: "They see a ... jumping", answers: ["rabbit", "squirrel", "deer"], correct: 1 },
+                    { letter: "D", text: "They have a picnic with ...", answers: ["cake and tea", "sandwiches, fruit, and juice", "pizza and soda"], correct: 1 },
+                    { letter: "E", text: "The clearing is full of ...", answers: ["daisies", "bluebells", "roses"], correct: 1 }
+                ]
+            },
+            {
+                id: 16,
+                title: "My Hobbies",
+                text: "I am a person with many interests, and I love spending my free time on hobbies. Reading is my favourite hobby because books take me to magical worlds and teach me new things. I have a small bookshelf at home, and I try to read a little every evening. I also enjoy drawing with coloured pencils — I like to sketch flowers, animals, and scenes from my imagination. Sometimes I listen to music and dance in my room when no one is watching. On weekends, I ride my bicycle in the park and feel the wind in my hair. I also like helping my mother in the kitchen; we bake cookies or make simple meals together. Another hobby is collecting pretty stones and shells from our walks. I keep them in a small box and look at them when I want to relax. All my hobbies make me feel calm, creative, and happy. They help me learn, grow, and express myself. I believe that everyone should have at least one hobby they love. Hobbies are like little gifts we give to ourselves. I am grateful for the joy my hobbies bring to my life.",
+                questions: [
+                    { letter: "A", text: "The narrator's favourite hobby is ...", answers: ["drawing", "reading", "dancing"], correct: 1 },
+                    { letter: "B", text: "For drawing, I use ...", answers: ["paints", "coloured pencils", "markers"], correct: 1 },
+                    { letter: "C", text: "On weekends, I ...", answers: ["swim", "ride my bicycle", "play football"], correct: 1 },
+                    { letter: "D", text: "I collect ...", answers: ["stamps", "stones and shells", "postcards"], correct: 1 },
+                    { letter: "E", text: "Hobbies make me feel ...", answers: ["bored", "calm and happy", "tired"], correct: 1 }
+                ]
+            },
+            {
+                id: 17,
+                title: "A Rainy Afternoon",
+                text: "It is a grey and rainy afternoon, and I am at home. Raindrops tap softly on the window, and the sky looks like a gentle watercolour painting. I decide to spend this quiet time doing things I love. First, I make a cup of warm tea and sit by the window with a good book. The story is about a brave little bird who finds his way home, and I feel inspired. After reading, I take out my sketchbook and draw the rain falling on the garden. I use soft grey and blue pencils to capture the mood. Then I hear my mother in the kitchen, and I go to help her bake apple muffins. The kitchen fills with a sweet, comforting smell, and we laugh while mixing the batter. When the muffins are ready, we eat them warm with a little butter. Later, I put on cosy socks and listen to calm piano music. I write a short letter to my grandmother and tell her about my day. The rain continues outside, but inside I feel warm, safe, and content. Rainy days are not boring — they are perfect for slow, happy moments. I go to bed that evening feeling peaceful and grateful.",
+                questions: [
+                    { letter: "A", text: "The weather is ...", answers: ["sunny", "rainy", "snowy"], correct: 1 },
+                    { letter: "B", text: "I drink ...", answers: ["coffee", "tea", "juice"], correct: 1 },
+                    { letter: "C", text: "I draw ...", answers: ["a cat", "the rain in the garden", "a house"], correct: 1 },
+                    { letter: "D", text: "We bake ...", answers: ["bread", "apple muffins", "cookies"], correct: 1 },
+                    { letter: "E", text: "I write a letter to ...", answers: ["my friend", "my teacher", "my grandmother"], correct: 2 }
+                ]
+            },
+            {
+                id: 18,
+                title: "My Grandma's House",
+                text: "Every Sunday, I visit my grandmother, and I always look forward to it. Her house is small and old, but it feels like a warm hug. The front garden is full of roses, and a wooden bench sits under a blooming lilac tree. When I knock on the door, Grandma opens it with a big smile and a kiss on my cheek. Inside, the house smells of cinnamon and fresh bread. We sit in the cosy living room, and she tells me stories about when she was young. Sometimes she shows me old photos in a leather album, and I listen with wide eyes. Then we go to the kitchen, where she teaches me to make her special potato soup. I stir the pot and chop vegetables while she guides me with gentle words. After lunch, we sit in the garden and feed the birds with crumbs. Grandma gives me a small gift — sometimes a handmade scarf or a packet of flower seeds. Before I leave, she hugs me tightly and says, 'Come back soon, my dear.' I walk home with a full heart and a pocket full of love. Visiting Grandma is one of the happiest parts of my week. Her kindness and wisdom light up my life.",
+                questions: [
+                    { letter: "A", text: "I visit Grandma on ...", answers: ["Saturday", "Sunday", "Monday"], correct: 1 },
+                    { letter: "B", text: "The garden has ...", answers: ["tulips", "roses", "sunflowers"], correct: 1 },
+                    { letter: "C", text: "The house smells of ...", answers: ["coffee", "cinnamon and bread", "flowers"], correct: 1 },
+                    { letter: "D", text: "We make ...", answers: ["cake", "potato soup", "salad"], correct: 1 },
+                    { letter: "E", text: "Grandma gives me ...", answers: ["money", "a small gift", "candy"], correct: 1 }
+                ]
+            },
+            {
+                id: 19,
+                title: "The Lost Kitten",
+                text: "One afternoon, I am walking home from school when I hear a soft, sad sound. I follow the noise and find a tiny grey kitten hiding under a bush. Its fur is wet, and its eyes look scared and lonely. I gently pick up the kitten and wrap it in my scarf to keep it warm. I take it home and ask my parents if we can help. They agree, and we give the kitten a bowl of warm milk and a soft towel to sleep on. The next day, we make 'Lost Kitten' posters with a photo and our phone number. We put them on trees and notice boards around the neighbourhood. Two days later, a little girl calls — she has been looking for her kitten, Whiskers. When she arrives, Whiskers runs to her and purrs happily. The girl cries with joy and thanks us many times. She gives me a small box of chocolates as a gift. I feel proud and happy that we could help. Even though Whiskers goes home, I still remember that little grey face. Helping others, even a small kitten, makes the world a kinder place.",
+                questions: [
+                    { letter: "A", text: "I find the kitten ...", answers: ["in my garden", "under a bush", "in a box"], correct: 1 },
+                    { letter: "B", text: "The kitten is ...", answers: ["black", "grey", "white"], correct: 1 },
+                    { letter: "C", text: "We give the kitten ...", answers: ["water", "warm milk", "cat food"], correct: 1 },
+                    { letter: "D", text: "We make ... posters", answers: ["'Lost Dog'", "'Lost Kitten'", "'Found Pet'"], correct: 1 },
+                    { letter: "E", text: "The kitten's name is ...", answers: ["Snowy", "Whiskers", "Shadow"], correct: 1 }
+                ]
+            },
+            {
+                id: 20,
+                title: "My Favourite Colour",
+                text: "My favourite colour is blue, and I see it everywhere in beautiful ways. The sky on a clear day is a bright, cheerful blue that makes me feel free. The sea is a deeper blue, calm and mysterious, and I love watching the waves. My bedroom walls are painted soft blue, like a gentle cloudless morning. I have a blue backpack, a blue water bottle, and even blue socks. Blue is the colour of my favourite sweater, which my grandmother knitted for me. When I feel sad or worried, I look at something blue, and I feel calmer. Blue reminds me of quiet moments: a still lake, a butterfly's wing, a forget-me-not flower. I also like how blue mixes with other colours — blue and white make a lovely stripe, blue and yellow make green. In art class, I often choose blue paints to create peaceful pictures. My teacher says blue is the colour of trust and kindness, and I think that is true. I am happy that my favourite colour is all around me, in nature and in my life. Blue is not just a colour — it is a feeling of peace and hope.",
+                questions: [
+                    { letter: "A", text: "The narrator's favourite colour is ...", answers: ["green", "blue", "red"], correct: 1 },
+                    { letter: "B", text: "The sea is ...", answers: ["bright blue", "deep blue", "grey-blue"], correct: 1 },
+                    { letter: "C", text: "The bedroom walls are ...", answers: ["white", "soft blue", "yellow"], correct: 1 },
+                    { letter: "D", text: "Blue reminds the narrator of ...", answers: ["noise and crowds", "quiet moments", "parties"], correct: 1 },
+                    { letter: "E", text: "The teacher says blue is the colour of ...", answers: ["energy", "trust and kindness", "fun"], correct: 1 }
+                ]
+            },
+            {
+                id: 21,
+                title: "A Day at the Beach",
+                text: "Last summer, my family and I spent a wonderful day at the beach. The sun was shining, and the sky was a perfect, cloudless blue. We spread our towels on the soft, warm sand and put up a colourful umbrella. I changed into my swimsuit and ran to the water, feeling the cool waves on my feet. The sea was calm and inviting, and I swam for a while with my father nearby. After swimming, I built a big sandcastle with towers and a tiny flag on top. My little sister decorated it with shells and seaweed, and we took a photo together. Then we had a picnic: sandwiches, fruit, and cold lemonade that tasted like sunshine. In the afternoon, I walked along the shore and collected smooth, shiny stones in different colours. I found a perfect white shell and put it in my pocket as a souvenir. As the sun began to set, the sky turned pink and orange, and the sea sparkled like gold. We packed our things and walked back to the car, tired but happy. That day at the beach is a memory I will always cherish. The sound of the waves still calms me when I close my eyes.",
+                questions: [
+                    { letter: "A", text: "They went to the beach in ...", answers: ["spring", "summer", "autumn"], correct: 1 },
+                    { letter: "B", text: "The sand was ...", answers: ["cold and wet", "soft and warm", "hard and rocky"], correct: 1 },
+                    { letter: "C", text: "I built a ...", answers: ["sand bridge", "sandcastle", "sand animal"], correct: 1 },
+                    { letter: "D", text: "We had ... for picnic", answers: ["pizza", "sandwiches, fruit, and lemonade", "burgers"], correct: 1 },
+                    { letter: "E", text: "At sunset, the sky was ...", answers: ["grey", "pink and orange", "dark blue"], correct: 1 }
+                ]
+            },
+            {
+                id: 22,
+                title: "Helping My Neighbour",
+                text: "My neighbour, Mrs. Green, is an elderly lady who lives alone in the house next door. She is kind and always greets me with a warm smile. One day, I noticed that her garden was full of weeds, and she looked tired. I asked my parents if I could help her, and they said yes. The next afternoon, I knocked on her door and offered to tidy her garden. Mrs. Green was surprised and happy, and she gave me a pair of gloves and a small trowel. I pulled out weeds, watered the flowers, and swept the path. While I worked, Mrs. Green told me stories about her youth and her travels. When I finished, the garden looked neat and bright, and the flowers seemed to smile. Mrs. Green thanked me with a hug and gave me a slice of her homemade apple cake. It was delicious, and I enjoyed eating it on her porch. From that day on, I visit Mrs. Green every week to help with small tasks. She teaches me to bake, and I help her carry groceries. Helping others makes me feel useful and connected. Kindness is like a seed — when you plant it, it grows into something beautiful.",
+                questions: [
+                    { letter: "A", text: "Mrs. Green is ...", answers: ["young", "elderly", "my teacher"], correct: 1 },
+                    { letter: "B", text: "I helped her ...", answers: ["paint her house", "tidy her garden", "cook dinner"], correct: 1 },
+                    { letter: "C", text: "She gave me ...", answers: ["money", "apple cake", "flowers"], correct: 1 },
+                    { letter: "D", text: "Now I visit her ...", answers: ["every day", "every week", "every month"], correct: 1 },
+                    { letter: "E", text: "Kindness is like ...", answers: ["a flower", "a seed", "a song"], correct: 1 }
+                ]
+            },
+            {
+                id: 23,
+                title: "The Magic Library",
+                text: "Our town has a small but magical library, and I love visiting it every week. The building is old and quiet, with tall windows that let in soft, golden light. Inside, the air smells of paper and ink, and shelves full of books reach up to the ceiling. The librarian, Mr. Lee, knows every book and always recommends the perfect story for me. I walk slowly between the shelves, running my fingers over the colourful spines. Sometimes I choose an adventure tale, sometimes a book about animals or faraway places. I take my book to a cosy corner with a comfortable chair and a small lamp. As I read, the words come alive, and I travel to castles, forests, and distant stars. Time seems to disappear, and I forget everything except the story. When I finish a book, I feel sad to leave that world but excited to start a new one. Mr. Lee stamps my book and smiles as I leave. The library is more than a building — it is a doorway to endless worlds. Every visit fills my heart with wonder and my mind with new ideas. I am grateful for this quiet, magical place in my town.",
+                questions: [
+                    { letter: "A", text: "The library is ...", answers: ["big and modern", "small but magical", "new and noisy"], correct: 1 },
+                    { letter: "B", text: "The air smells of ...", answers: ["flowers", "paper and ink", "coffee"], correct: 1 },
+                    { letter: "C", text: "The librarian's name is ...", answers: ["Mr. Brown", "Mr. Lee", "Mr. Smith"], correct: 1 },
+                    { letter: "D", text: "I read in ...", answers: ["a noisy hall", "a cosy corner", "the garden"], correct: 1 },
+                    { letter: "E", text: "The library is like ...", answers: ["a shop", "a doorway to endless worlds", "a school"], correct: 1 }
+                ]
+            },
+            {
+                id: 24,
+                title: "My Morning Routine",
+                text: "Every morning begins with a gentle alarm clock and the soft light of dawn. I stretch in bed for a moment, then get up and open the curtains to greet the day. First, I go to the bathroom, wash my face with cool water, and brush my teeth. Then I put on my school uniform and comb my hair. In the kitchen, my mother has prepared a simple breakfast: oatmeal with honey and a glass of orange juice. I eat slowly and talk with my family about our plans for the day. After breakfast, I pack my school bag one last time and put on my shoes. I say goodbye to my parents with a hug and step outside. The morning air is fresh, and birds sing in the trees as I walk to school. I meet my friend on the way, and we chat and laugh together. Arriving at school, I feel ready to learn and to share kindness with others. My morning routine is simple, but it helps me start the day with calm and purpose. I believe that how we begin the morning shapes the rest of our day. I am thankful for peaceful mornings and the love of my family.",
+                questions: [
+                    { letter: "A", text: "I wake up to ...", answers: ["loud music", "a gentle alarm clock", "my mother's voice"], correct: 1 },
+                    { letter: "B", text: "For breakfast, I eat ...", answers: ["toast", "oatmeal with honey", "cereal"], correct: 1 },
+                    { letter: "C", text: "I drink ...", answers: ["milk", "orange juice", "tea"], correct: 1 },
+                    { letter: "D", text: "I walk to school ...", answers: ["alone", "with my friend", "by bus"], correct: 1 },
+                    { letter: "E", text: "My morning routine helps me ...", answers: ["sleep more", "start the day with calm and purpose", "hurry"], correct: 1 }
+                ]
+            },
+            {
+                id: 25,
+                title: "The Little Garden",
+                text: "Behind our house, there is a little garden that my mother and I take care of together. In spring, we plant seeds in neat rows: carrots, lettuce, and bright marigolds. We water them every evening and watch for the first green shoots to appear. As the weeks pass, the garden grows: leaves unfold, flowers bloom, and vegetables begin to form. I love the smell of earth after rain and the sight of bees visiting the flowers. My mother teaches me which plants need more sun and which prefer shade. We pull out weeds gently and talk about nature while we work. In summer, we pick fresh lettuce for salads and red tomatoes for sandwiches. The marigolds shine like little suns, and butterflies dance among them. Sometimes we sit on a small bench and just enjoy the peace of the garden. It is a place where time slows down, and worries fade away. My little garden is not big, but it gives us beauty, food, and joy. Taking care of it teaches me patience and gratitude. I feel proud when I see what we have created together. The garden is a quiet treasure in our busy lives.",
+                questions: [
+                    { letter: "A", text: "The garden is ...", answers: ["in front of the house", "behind the house", "on the roof"], correct: 1 },
+                    { letter: "B", text: "In spring, we plant ...", answers: ["roses", "carrots, lettuce, and marigolds", "potatoes"], correct: 1 },
+                    { letter: "C", text: "We water the plants ...", answers: ["in the morning", "in the afternoon", "every evening"], correct: 2 },
+                    { letter: "D", text: "In summer, we pick ...", answers: ["apples", "lettuce and tomatoes", "berries"], correct: 1 },
+                    { letter: "E", text: "The garden teaches me ...", answers: ["speed", "patience and gratitude", "strength"], correct: 1 }
+                ]
+            },
+            {
+                id: 26,
+                title: "A Visit to the Farm",
+                text: "Last weekend, my class visited a friendly farm in the countryside. The bus ride was fun, and we sang songs as we watched fields and trees pass by. When we arrived, a kind farmer named Mr. Brown welcomed us with a warm smile. First, we saw the cows in a green meadow; they chewed grass and looked at us calmly. Then we visited the chickens, who clucked and pecked at the ground. I was allowed to hold a small, fluffy chick, and it felt soft and warm in my hands. Next, we saw the pigs rolling in the mud and the sheep with thick, woolly coats. Mr. Brown showed us how to feed the goats, and they gently took food from our palms. After that, we walked to the orchard, where apple trees were heavy with red fruit. We each picked an apple and ate it — it was sweet and crunchy. Before leaving, we bought fresh eggs and honey from the farm shop. The day was sunny and full of new experiences. I learned that animals need care and respect, and that food comes from hard work. Visiting the farm was an adventure I will never forget.",
+                questions: [
+                    { letter: "A", text: "The class visited ...", answers: ["a zoo", "a farm", "a park"], correct: 1 },
+                    { letter: "B", text: "The farmer's name is ...", answers: ["Mr. Green", "Mr. Brown", "Mr. White"], correct: 1 },
+                    { letter: "C", text: "I held a ...", answers: ["lamb", "chick", "rabbit"], correct: 1 },
+                    { letter: "D", text: "We picked ...", answers: ["pears", "apples", "peaches"], correct: 1 },
+                    { letter: "E", text: "We bought ...", answers: ["bread", "eggs and honey", "cheese"], correct: 1 }
+                ]
+            },
+            {
+                id: 27,
+                title: "The Kind Stranger",
+                text: "One rainy afternoon, I was waiting for the bus when I realised I had forgotten my umbrella. The rain fell heavily, and I started to feel cold and worried. Just then, a kind stranger approached me with a gentle smile. She was an elderly woman with grey hair and warm eyes. Without a word, she opened her big black umbrella and held it over both of us. We stood together under the umbrella, and she asked me where I was going. I told her I was on my way home from school. She shared a short story about her own school days and made me laugh. When the bus arrived, she helped me get on and waved goodbye from the stop. I never saw her again, but I never forgot her kindness. That small act of sharing an umbrella made a big difference in my day. It reminded me that even strangers can be angels in disguise. Now, when I see someone in need, I try to help, just as she helped me. Kindness is a chain — one good deed inspires another. I am grateful for that rainy day and the stranger with the black umbrella.",
+                questions: [
+                    { letter: "A", text: "The weather was ...", answers: ["sunny", "rainy", "snowy"], correct: 1 },
+                    { letter: "B", text: "The stranger was ...", answers: ["a young man", "an elderly woman", "a child"], correct: 1 },
+                    { letter: "C", text: "Her umbrella was ...", answers: ["red", "blue", "black"], correct: 2 },
+                    { letter: "D", text: "She shared ...", answers: ["her snack", "a story", "her coat"], correct: 1 },
+                    { letter: "E", text: "The narrator learned that ...", answers: ["strangers are dangerous", "kindness is a chain", "rain is bad"], correct: 1 }
+                ]
+            },
+            {
+                id: 28,
+                title: "My Favourite Book",
+                text: "My favourite book is called 'The Starlight Adventure', and I have read it three times. It is about a brave girl named Lily who travels to a magical land in the sky. The cover is blue with silver stars, and it sparkles when the light hits it. Inside, the pictures are beautiful: floating islands, friendly dragons, and rivers of light. Lily meets wise owls, funny cloud-creatures, and a kind moon queen who helps her on her journey. The story teaches about courage, friendship, and believing in yourself. Every time I read it, I discover something new — a hidden message, a lovely phrase, or a detail in the art. I keep the book on my bedside table, and I read a few pages before sleep. Sometimes I imagine I am Lily, flying among the stars and solving mysteries. My teacher noticed my love for the book and asked me to tell the class about it. I was nervous but proud to share why this story means so much to me. 'The Starlight Adventure' is more than a book — it is a friend and a source of inspiration. I hope one day to write a story as wonderful as this one.",
+                questions: [
+                    { letter: "A", text: "The book's title is ...", answers: ["'The Moon Journey'", "'The Starlight Adventure'", "'Sky Friends'"], correct: 1 },
+                    { letter: "B", text: "The cover is ...", answers: ["red with gold stars", "blue with silver stars", "green with white stars"], correct: 1 },
+                    { letter: "C", text: "Lily meets ...", answers: ["talking cats", "wise owls and cloud-creatures", "sea monsters"], correct: 1 },
+                    { letter: "D", text: "The book teaches about ...", answers: ["money", "courage and friendship", "sports"], correct: 1 },
+                    { letter: "E", text: "The narrator keeps the book ...", answers: ["in a box", "on the bedside table", "at school"], correct: 1 }
+                ]
+            },
+            {
+                id: 29,
+                title: "The First Snow",
+                text: "I woke up one winter morning to a world transformed by the first snow. Everything was covered in a soft, white blanket — the trees, the roofs, the garden. I rushed to the window and pressed my nose against the cold glass, watching snowflakes dance in the air. After breakfast, I put on my warm coat, hat, gloves, and bright red boots. Outside, the air was crisp and clean, and my breath made little clouds. I made my first snowball and threw it gently at a tree. Then I began to build a snowman: I rolled three big balls of snow and stacked them carefully. I used stones for eyes, a carrot for a nose, and an old scarf from home. My little brother helped me make snow angels, and we laughed as we lay in the fresh snow. Later, we had a small snowball fight, but we were careful not to throw too hard. When we went inside, our cheeks were pink, and our fingers were cold, but our hearts were warm. We drank hot chocolate with marshmallows and looked at our snowy footprints through the window. The first snow is a gift — it brings magic, play, and joy. I love winter because of moments like this.",
+                questions: [
+                    { letter: "A", text: "The narrator woke up to ...", answers: ["rain", "the first snow", "sunshine"], correct: 1 },
+                    { letter: "B", text: "The boots are ...", answers: ["blue", "black", "red"], correct: 2 },
+                    { letter: "C", text: "The snowman has ... for a nose", answers: ["a stone", "a carrot", "a button"], correct: 1 },
+                    { letter: "D", text: "They drank ...", answers: ["tea", "hot chocolate", "milk"], correct: 1 },
+                    { letter: "E", text: "The first snow brings ...", answers: ["sadness", "magic, play, and joy", "cold and discomfort"], correct: 1 }
+                ]
+            },
+            {
+                id: 30,
+                title: "A Letter to My Future Self",
+                text: "Today, I am writing a letter to my future self, and I feel excited and a little shy. I take a clean sheet of paper and my favourite blue pen. I write the date at the top and begin: 'Dear Future Me, I hope you are happy and healthy.' I tell my future self about my life now: my family, my friends, my school, and my dreams. I write about the things I love — reading, drawing, walking in nature, and spending time with people I care about. I also share my worries and hopes, and I ask questions: 'Did you learn to play the piano? Did you travel to the sea?' I fold the letter carefully and put it in a small decorated envelope. On the front, I write: 'To be opened on my 18th birthday.' Then I place it in a special box where I keep important things. Writing this letter makes me feel connected to the person I will become. It reminds me that every day is a step toward my future. I believe that kindness, curiosity, and hard work will help me grow. When I open this letter one day, I hope to smile and feel proud of the journey. The future is a story I am writing now, one word at a time.",
+                questions: [
+                    { letter: "A", text: "The narrator is writing a letter to ...", answers: ["a friend", "a teacher", "their future self"], correct: 2 },
+                    { letter: "B", text: "The pen is ...", answers: ["black", "blue", "red"], correct: 1 },
+                    { letter: "C", text: "The letter will be opened on ...", answers: ["New Year's Day", "the narrator's 18th birthday", "graduation day"], correct: 1 },
+                    { letter: "D", text: "The narrator keeps the letter in ...", answers: ["a drawer", "a special box", "a book"], correct: 1 },
+                    { letter: "E", text: "Writing the letter makes the narrator feel ...", answers: ["bored", "connected and hopeful", "sad"], correct: 1 }
+                ]
+            }
+        ];
+
+        let currentVariant = 0;
+        let userAnswers = {};
+        let completedVariants = new Set();
+        let scores = {};
+
+        function init() {
+            renderVariantGrid();
+            loadVariant(0);
+            updateStats();
+        }
+
+        function changeTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(theme)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function renderVariantGrid() {
+            const grid = document.getElementById('variantGrid');
+            grid.innerHTML = '';
+            variants.forEach((v, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'variant-btn' + (index === currentVariant ? ' active' : '') + 
+                               (completedVariants.has(index) ? ' completed' : '');
+                btn.textContent = v.id;
+                btn.onclick = () => loadVariant(index);
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadVariant(index) {
+            currentVariant = index;
+            userAnswers = {};
+            const variant = variants[index];
+            const contentArea = document.getElementById('contentArea');
+            
+            let html = `
+                <div class="text-card">
+                    <h2>${variant.id}. ${variant.title}</h2>
+                    <p>${variant.text}</p>
+                </div>
+            `;
+
+            variant.questions.forEach((q, qIndex) => {
+                html += `
+                    <div class="question-block" data-question="${qIndex}">
+                        <div class="question">${q.letter}. ${q.text}</div>
+                        <div class="answers">
+                            ${q.answers.map((ans, ansIndex) => `
+                                <div class="answer-option" onclick="selectAnswer(${qIndex}, ${ansIndex})" 
+                                     data-answer="${ansIndex}">
+                                    <span class="answer-letter">${String.fromCharCode(65 + ansIndex)}</span>
+                                    <span>${ans}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            contentArea.innerHTML = html;
+            document.getElementById('nextBtn').disabled = false;
+            updateProgressBar();
+            renderVariantGrid();
+        }
+
+        function selectAnswer(qIndex, ansIndex) {
+            userAnswers[qIndex] = ansIndex;
+            const questionBlock = document.querySelector(`[data-question="${qIndex}"]`);
+            questionBlock.querySelectorAll('.answer-option').forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === ansIndex) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function checkAnswers() {
+            const variant = variants[currentVariant];
+            let correct = 0;
+            let allAnswered = true;
+
+            variant.questions.forEach((q, qIndex) => {
+                if (userAnswers[qIndex] === undefined) {
+                    allAnswered = false;
+                    return;
+                }
+                
+                const questionBlock = document.querySelector(`[data-question="${qIndex}"]`);
+                const options = questionBlock.querySelectorAll('.answer-option');
+                
+                options.forEach((opt, idx) => {
+                    opt.classList.remove('correct', 'incorrect');
+                    if (idx === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (idx === userAnswers[qIndex] && idx !== q.correct) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswers[qIndex] === q.correct) {
+                    correct++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('Пожалуйста, ответьте на все вопросы!');
+                return;
+            }
+
+            scores[currentVariant] = correct;
+            completedVariants.add(currentVariant);
+            
+            setTimeout(() => {
+                showResult(correct, variant.questions.length);
+            }, 500);
+
+            updateStats();
+            renderVariantGrid();
+            document.getElementById('checkBtn').disabled = true;
+        }
+
+        function showResult(correct, total) {
+            const modal = document.getElementById('resultModal');
+            const percentage = (correct / total) * 100;
+            
+            let icon, title, message;
+            if (percentage === 100) {
+                icon = '🎉';
+                title = 'Отлично!';
+                message = 'Все ответы верны! Так держать!';
+                createConfetti();
+            } else if (percentage >= 80) {
+                icon = '🌟';
+                title = 'Хорошо!';
+                message = 'Почти идеально! Ещё немного практики!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                title = 'Неплохо!';
+                message = 'Продолжайте тренироваться!';
+            } else {
+                icon = '📚';
+                title = 'Учимся дальше!';
+                message = 'Практика делает мастером! Попробуйте ещё раз.';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultScore').textContent = `${correct}/${total}`;
+            document.getElementById('resultMessage').textContent = message;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        function nextVariant() {
+            if (currentVariant < variants.length - 1) {
+                loadVariant(currentVariant + 1);
+                document.getElementById('checkBtn').disabled = false;
+            }
+        }
+
+        function resetVariant() {
+            userAnswers = {};
+            loadVariant(currentVariant);
+            document.getElementById('checkBtn').disabled = false;
+        }
+
+        function updateStats() {
+            document.getElementById('completedVariants').textContent = completedVariants.size;
+            
+            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+            const maxScore = completedVariants.size * 5;
+            const percentage = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+            document.getElementById('totalScore').textContent = percentage + '%';
+
+            let streak = 0;
+            for (let i = currentVariant; i >= 0; i--) {
+                if (completedVariants.has(i) && scores[i] === 5) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            document.getElementById('currentStreak').textContent = streak;
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentVariant + 1) / variants.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function createConfetti() {
+            const colors = ['#4a90d9', '#5cb85c', '#f0ad4e', '#d9534f', '#9b59b6'];
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = Math.random() * 8 + 4 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
